@@ -39,12 +39,20 @@ body {
 }
 
 .brand {
-  font-family: var(--font-heading);
-  font-size: 1.8rem;
-  font-weight: 700;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #2c3e50;
   margin-bottom: 40px;
-  cursor: pointer;
-  letter-spacing: -0.5px;
+  cursor: pointer;          /* Mãozinha de clique */
+  user-select: none;        /* IMPEDE SELECIONAR O TEXTO */
+  -webkit-user-select: none; /* Para Safari/Chrome */
+  -moz-user-select: none;    /* Para Firefox */
+  transition: transform 0.2s; /* Um efeitinho extra de clique */
+}
+
+/* Efeito ao clicar (afunda levemente) */
+.brand:active {
+  transform: scale(0.98);
 }
 .brand span { color: var(--accent); }
 
@@ -209,4 +217,196 @@ h1, h2 { font-family: var(--font-heading); font-weight: 400; }
 
 .btn-close-lightbox:hover {
   background: rgba(255, 255, 255, 0.4); /* Fica mais claro ao passar o mouse */
+}
+
+/* --- BOTÃO AMAZON (ESTILO NOVO AZUL) --- */
+.btn-amazon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px; /* Espaço entre texto e logo */
+  margin-top: 10px;
+  
+  /* Cor Azul Oficial Amazon (Links/Actions) */
+  background: #007185; 
+  color: white;
+  
+  padding: 10px 15px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.btn-amazon:hover {
+  background: #005f6b; /* Um pouco mais escuro no hover */
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+/* O ícone da Amazon */
+.btn-amazon img {
+  height: 18px;
+  filter: brightness(0) invert(1); /* Deixa a logo branca */
+}
+
+/* Botão pequeno (usado dentro do detalhe do livro) */
+.btn-amazon-small {
+  background: #007185;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 4px;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: bold;
+  transition: background 0.2s;
+}
+
+.btn-amazon-small:hover {
+  background: #005f6b;
+}
+
+/* --- GRADE MOBILE (2 POR LINHA) --- */
+@media (max-width: 768px) {
+  .mobile-grid-2 {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important; /* Força 2 colunas */
+    gap: 15px !important;
+  }
+
+  /* Ajustes para o card ficar bonitinho pequeno */
+  .mobile-grid-2 .card-title {
+    font-size: 0.9rem; /* Título um pouco menor */
+    margin-top: 8px;
+  }
+  
+  .mobile-grid-2 .btn-amazon {
+    padding: 8px;
+    font-size: 0.8rem;
+  }
+  
+  /* Esconde o texto "Ver na Amazon" se ficar muito apertado, deixa só o ícone? 
+     Não, vamos deixar assim por enquanto que cabe. */
+}
+
+/* --- BOTÃO AMAZON (MODERNO E COMPACTO) --- */
+.btn-amazon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px; /* Espaço entre carrinho e logo */
+  margin-top: 10px;
+  
+  background: #232F3E; /* Azul Escuro (quase preto) oficial da Amazon Header */
+  color: white; /* Cor do ícone do carrinho */
+  
+  padding: 8px 0; /* Altura confortável */
+  border-radius: 4px;
+  text-decoration: none;
+  font-size: 1.1rem; /* Tamanho do carrinho */
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  width: 100%; /* Ocupa a largura do card */
+}
+
+.btn-amazon:hover {
+  background: #131A22; /* Mais escuro no hover */
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+/* O ícone da Logo Amazon */
+.btn-amazon img {
+  height: 20px; /* Altura da logo escrita "Amazon" */
+  filter: brightness(0) invert(1); /* Deixa a logo Amazon branca */
+  margin-top: 4px; /* Pequeno ajuste ótico para alinhar com o carrinho */
+}
+
+/* Carrinho de compras (usando emoji ou unicode para não precisar importar lib de ícones) */
+/* Se quiser, pode trocar o emoji 🛒 por um SVG se preferir */
+
+.btn-amazon-small {
+  background: #232F3E;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 4px;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: bold;
+  transition: background 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* --- BOX DE DICAS PARA RESPONSÁVEIS --- */
+.tips-box {
+  max-width: 800px;
+  margin: 0 auto 40px auto;
+  background-color: #f8f9fa; /* Fundo cinza bem clarinho e elegante */
+  border: 1px solid #e9ecef;
+  border-radius: 12px;
+  padding: 24px;
+  color: #495057;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.tips-title {
+  margin-top: 0;
+  color: #2c3e50;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-heading); /* Usa a mesma fonte bonita dos títulos */
+}
+
+.tips-icon {
+  font-size: 1.5rem;
+}
+
+.tips-text {
+  margin-bottom: 16px;
+}
+
+.tips-list {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.tips-list li {
+  margin-bottom: 8px;
+}
+
+/* --- REFINAMENTOS FINAIS MOBILE (USABILIDADE) --- */
+@media (max-width: 768px) {
+  /* 1. Esconde o Gestão Restrita no celular */
+  .admin-link {
+    display: none !important;
+  }
+
+  /* 2. Transforma o botão Voltar em uma seta flutuante no canto superior direito */
+  .btn-back {
+    position: absolute !important;
+    top: 22px !important; /* Alinha com a altura da logo do site */
+    right: 20px !important; /* Coloca no lugar que era do Gestão Restrita */
+    margin: 0 !important;
+    padding: 5px 10px !important;
+    font-size: 1.8rem !important; /* Seta um pouco maior pra ser fácil de clicar */
+    color: #2c3e50 !important;
+    z-index: 100;
+  }
+  
+  /* 3. Esconde o texto "Voltar para..." */
+  .text-voltar {
+    display: none !important;
+  }
+  
+  /* 4. Remove o buraco que ficaria no topo do conteúdo */
+  .top-actions-container {
+    margin-bottom: 0 !important;
+  }
 }
