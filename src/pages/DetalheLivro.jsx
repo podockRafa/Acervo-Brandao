@@ -1,8 +1,9 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { db } from '../firebase'; 
-import { collection, getDocs, query } from 'firebase/firestore';
+import { collection, getDocs, query, addDoc, serverTimestamp } from 'firebase/firestore'; 
 import Layout from '../components/Layout';
+import CheckoutModal from '../components/CheckoutModal'; // <-- IMPORTAMOS O MODAL AQUI!
 
 // Função auxiliar para descobrir se o link é de um vídeo
 const isVideo = (url) => {
@@ -15,6 +16,7 @@ export default function DetalheLivro() {
   const navigate = useNavigate();
   const [livro, setLivro] = useState(null);
   const [imgExpandida, setImgExpandida] = useState(null);
+  const [livroParaCheckout, setLivroParaCheckout] = useState(null); // <-- ESTADO DO MODAL ADICIONADO AQUI!
 
   useEffect(() => {
     const fetchUnico = async () => {
@@ -28,14 +30,10 @@ export default function DetalheLivro() {
              dados.imagensReais.sort((a, b) => {
                 const nomeA = a.titulo || "zzz"; 
                 const nomeB = b.titulo || "zzz";
-
-                // Deixa tudo minúsculo e tira espaços sobrando nas pontas para garantir o match perfeito
                 const checkA = nomeA.trim().toLowerCase();
                 const checkB = nomeB.trim().toLowerCase();
-
                 if (checkA === "missão cumprida") return 1;
                 if (checkB === "missão cumprida") return -1;
-
                 return nomeA.localeCompare(nomeB);
              });
           }
@@ -45,20 +43,26 @@ export default function DetalheLivro() {
     fetchUnico();
   }, [id]);
 
-  // Função para fazer a tela rolar suavemente para o topo
+  const registrarClique = async (livroId, tipoClique) => {
+    try {
+      await addDoc(collection(db, "cliques"), {
+        livroId: livroId,
+        tipo: tipoClique, 
+        criadoEm: serverTimestamp()
+      });
+    } catch (error) {
+      console.error("Erro ao registrar clique:", error);
+    }
+  };
+
   const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
-    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   if (!livro) return <Layout>Carregando...</Layout>;
 
   return (
     <Layout>
-      
-      {/* --- TOPO LIMPO (Botão Amazon removido daqui) --- */}
       <div className="top-actions-container" style={{display:'flex', alignItems:'center', marginBottom: 40}}>
         <button onClick={() => navigate(`/serie/${encodeURIComponent(livro.serieNome)}`)} className="btn-back">
           <span className="icon-voltar">←</span>
@@ -71,14 +75,9 @@ export default function DetalheLivro() {
         <p className="page-subtitle">Referências visuais</p>
       </div>
 
-      {/* --- INÍCIO DO BOX: DICA PARA OS RESPONSÁVEIS --- */}
       <div className="tips-box">
-        <h3 className="tips-title">
-          <span className="tips-icon">💡</span> Dica para os Responsáveis
-        </h3>
-        <p className="tips-text">
-          Bem-vindos ao Acervo! Esta página foi criada para ser o complemento perfeito para as <strong>atividades do livro</strong>. Aqui, vocês encontrarão fotos reais (a grande maioria do acervo oficial da NASA e do ESO) para mostrar às crianças como o universo é de verdade.
-        </p>
+        <h3 className="tips-title"><span className="tips-icon">💡</span> Dica para os Responsáveis</h3>
+        <p className="tips-text">Bem-vindos ao Acervo! Esta página foi criada para ser o complemento perfeito para as <strong>atividades do livro</strong>. Aqui, vocês encontrarão fotos reais (a grande maioria do acervo oficial da NASA e do ESO) para mostrar às crianças como o universo é de verdade.</p>
         <p className="tips-text" style={{marginBottom: '8px'}}>Para aproveitar ao máximo essa experiência, sugerimos:</p>
         <ul className="tips-list">
           <li><strong>Prepare o terreno:</strong> Dê uma olhadinha rápida nas imagens e textos antes de mostrar à criança. Assim, você pode escolher quais curiosidades e fotos vão brilhar mais aos olhos dela.</li>
@@ -86,28 +85,15 @@ export default function DetalheLivro() {
           <li><strong>Vão além:</strong> O espaço não tem fim e a curiosidade também não! Usem essas imagens como ponto de partida. Se a criança se interessar muito por algum assunto, pesquisem juntos por mais informações, fotos ou vídeos.</li>
         </ul>
       </div>
-      {/* --- FIM DO BOX --- */}
 
-      {/* --- GALERIA --- */}
       <div className="galeria-grid">
         {livro.imagensReais?.map((item, i) => (
            <div key={i} className="img-item" onClick={() => setImgExpandida(item)}>
-             
-             {/* A MÁGICA ACONTECE AQUI NA LISTA */}
              {isVideo(item.url) ? (
-               <video 
-                 src={item.url} 
-                 width="100%" 
-                 autoPlay 
-                 loop 
-                 muted 
-                 playsInline 
-                 style={{cursor: 'zoom-in', borderRadius: '8px', pointerEvents: 'none'}} 
-               />
+               <video src={item.url} width="100%" autoPlay loop muted playsInline style={{cursor: 'zoom-in', borderRadius: '8px', pointerEvents: 'none'}} />
              ) : (
                <img src={item.url} loading="lazy" style={{cursor: 'zoom-in'}} alt={item.titulo} />
              )}
-
              <div style={{marginTop: 8, textAlign: 'left'}}>
                {item.titulo && <strong style={{display:'block', fontSize:'1rem', color:'#2c3e50'}}>{item.titulo}</strong>}
                {item.legenda && <p style={{margin:'2px 0 0 0', fontSize:'0.9rem', color:'#666', lineHeight:'1.4'}}>{item.legenda}</p>}
@@ -116,60 +102,58 @@ export default function DetalheLivro() {
         ))}
       </div>
 
-      {/* --- NOVO RODAPÉ DE AÇÕES (Amazon + Subir) --- */}
-      <div style={{
-        display: 'flex', 
-        justifyContent: 'center', 
-        alignItems: 'center',
-        gap: '15px', 
-        marginTop: '60px', 
-        marginBottom: '20px', 
-        flexWrap: 'wrap' // Impede que os botões esmaguem um ao outro no celular
-      }}>
+      {/* --- RODAPÉ COM OS 3 BOTÕES (Físico, Digital e Subir) --- */}
+      <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '15px', marginTop: '60px', marginBottom: '20px', flexWrap: 'wrap' }}>
+        
+        {/* BOTÃO DO LIVRO FÍSICO */}
         {livro.linkAmazon && (
-             <a href={livro.linkAmazon} target="_blank" rel="noopener noreferrer" className="btn-amazon" style={{width: 'auto', padding: '12px 24px', margin: 0}}>
-               Comprar Livro 🛒
+             <a 
+               href={livro.linkAmazon} 
+               target="_blank" 
+               rel="noopener noreferrer" 
+               className="btn-amazon" 
+               style={{width: 'auto', padding: '12px 24px', margin: 0}}
+               onClick={() => registrarClique(livro.id, 'FISICO')}
+             >
+               Físico (R$ {livro.precoFisico}) 🛒
              </a>
         )}
+
+        {/* BOTÃO DO LIVRO DIGITAL (ADICIONADO) */}
+        {livro.precoDigital && (
+          <button 
+            className="btn-digital" 
+            style={{width: 'auto', padding: '12px 24px', margin: 0, border: 'none', cursor: 'pointer'}}
+            onClick={() => {
+              registrarClique(livro.id, 'DIGITAL');
+              setLivroParaCheckout(livro);
+            }}
+          >
+            Digital (R$ {livro.precoDigital}) 📄
+          </button>
+        )}
         
-        <button onClick={scrollToTop} style={{
-          background: '#f1f2f6', 
-          color: '#2c3e50', 
-          border: '1px solid #ced6e0', 
-          borderRadius: '4px', 
-          padding: '12px 24px', 
-          fontSize: '1rem', 
-          fontWeight: 'bold', 
-          cursor: 'pointer',
-          display: 'flex',
-          alignItems: 'center',
-          gap: '8px',
-          boxShadow: '0 2px 5px rgba(0,0,0,0.05)',
-          transition: '0.2s'
-        }}>
+        <button onClick={scrollToTop} style={{ background: '#f1f2f6', color: '#2c3e50', border: '1px solid #ced6e0', borderRadius: '4px', padding: '12px 24px', fontSize: '1rem', fontWeight: 'bold', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px', boxShadow: '0 2px 5px rgba(0,0,0,0.05)', transition: '0.2s' }}>
           ↑ Subir
         </button>
       </div>
 
-      {/* --- LIGHTBOX DE VISUALIZAÇÃO --- */}
+      {/* --- O MODAL DO CHECKOUT PRECISA SER RENDERIZADO AQUI NO FINAL --- */}
+      {livroParaCheckout && (
+        <CheckoutModal 
+          livro={livroParaCheckout} 
+          onClose={() => setLivroParaCheckout(null)} 
+        />
+      )}
+
       {imgExpandida && (
         <div className="lightbox" onClick={() => setImgExpandida(null)}>
           <div className="lightbox-content" onClick={(e) => e.stopPropagation()}>
-            
             {isVideo(imgExpandida.url) ? (
-               <video 
-                 src={imgExpandida.url} 
-                 width="100%" 
-                 autoPlay 
-                 loop 
-                 controls 
-                 playsInline 
-                 style={{maxHeight: '80vh', backgroundColor: '#000'}} 
-               />
+               <video src={imgExpandida.url} width="100%" autoPlay loop controls playsInline style={{maxHeight: '80vh', backgroundColor: '#000'}} />
             ) : (
                <img src={imgExpandida.url} alt="Visualização" />
             )}
-
             <button className="btn-close-lightbox" onClick={() => setImgExpandida(null)}>×</button>
           </div>
         </div>

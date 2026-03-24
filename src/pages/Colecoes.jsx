@@ -19,25 +19,33 @@ export default function Colecoes() {
 
   return (
     <Layout>
+      {/* --- BOTÃO DE VOLTAR PADRONIZADO --- */}
+      <div className="top-actions-container" style={{marginBottom: 30}}>
+        <button onClick={() => navigate('/')} className="btn-back">
+          <span className="icon-voltar">←</span>
+          <span className="text-voltar" style={{marginLeft: '8px'}}>Voltar para o Início</span>
+        </button>
+      </div>
+
       <h1 className="page-title">Nossas Coleções</h1>
       <p className="page-subtitle">Selecione uma série para acessar o conteúdo digital.</p>
       
       <div className="grid-cards mobile-grid-2">
         {listaSeries.length === 0 && <p style={{color:'#999'}}>Nenhuma série cadastrada.</p>}
+        
         {listaSeries.map(serie => (
           <div key={serie.id} className="card-container">
+            {/* O card inteiro agora é apenas para abrir a série */}
             <div className="card" onClick={() => navigate(`/serie/${encodeURIComponent(serie.nome)}`)}>
-              <div className="card-img-wrapper"><img src={serie.capa} alt={serie.nome} /></div>
+              <div className="card-img-wrapper">
+                <img src={serie.capa} alt={serie.nome} />
+              </div>
               <h3 className="card-title">{serie.nome}</h3>
               <div className="card-meta">Abrir →</div>
             </div>
-            {serie.linkAmazon && (
-              <a href={serie.linkAmazon} target="_blank" rel="noopener noreferrer" className="btn-amazon">
-                🛒 <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" alt="Amazon" />
-              </a>
-            )}
           </div>
         ))}
+
       </div>
     </Layout>
   );

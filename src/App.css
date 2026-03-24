@@ -43,14 +43,13 @@ body {
   font-weight: bold;
   color: #2c3e50;
   margin-bottom: 40px;
-  cursor: pointer;          /* Mãozinha de clique */
-  user-select: none;        /* IMPEDE SELECIONAR O TEXTO */
-  -webkit-user-select: none; /* Para Safari/Chrome */
-  -moz-user-select: none;    /* Para Firefox */
-  transition: transform 0.2s; /* Um efeitinho extra de clique */
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  transition: transform 0.2s;
 }
 
-/* Efeito ao clicar (afunda levemente) */
 .brand:active {
   transform: scale(0.98);
 }
@@ -126,22 +125,6 @@ h1, h2 { font-family: var(--font-heading); font-weight: 400; }
 .btn-back { border: none; background: none; cursor: pointer; font-size: 0.9rem; color: #999; margin-bottom: 20px; display: flex; align-items: center; gap: 5px; }
 .btn-back:hover { color: var(--accent); }
 
-/* --- MOBILE (Responsividade) --- */
-@media (max-width: 768px) {
-  .app-layout { grid-template-columns: 1fr; } /* Remove coluna lateral */
-  .sidebar { 
-    height: auto; 
-    padding: 20px; 
-    border-bottom: 1px solid #eee;
-    position: relative;
-    flex-direction: row; justify-content: space-between; align-items: center;
-  }
-  .nav-links { display: none; } /* Esconde menu lateral no mobile por enquanto para limpar */
-  .brand { margin-bottom: 0; font-size: 1.5rem; }
-  .main-content { padding: 30px 20px; }
-  .page-title { font-size: 2rem; }
-}
-
 /* --- LIGHTBOX ULTRA ZOOM --- */
 .lightbox {
   position: fixed;
@@ -149,8 +132,8 @@ h1, h2 { font-family: var(--font-heading); font-weight: 400; }
   left: 0;
   width: 100vw;
   height: 100vh;
-  background: rgba(0, 0, 0, 0.95); /* Fundo bem preto */
-  z-index: 3000; /* Garante que fique acima de tudo */
+  background: rgba(0, 0, 0, 0.95);
+  z-index: 3000;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -167,44 +150,35 @@ h1, h2 { font-family: var(--font-heading); font-weight: 400; }
 }
 
 .lightbox-content img {
-  /* O SEGREDO ESTÁ AQUI */
-  width: 100%;       /* Ocupa 100% da largura disponível */
-  height: 85%;       /* Ocupa 85% da altura (sobra um pouco pra legenda) */
-  object-fit: contain; /* MÁGICA: Estica a imagem sem distorcer até o limite */
-  
+  width: 100%;
+  height: 85%;
+  object-fit: contain;
   box-shadow: 0 0 20px rgba(0,0,0,0.8);
-  user-select: none; /* Evita arrastar a imagem */
+  user-select: none;
 }
 
-/* LEGENDA GRANDE E LEGÍVEL */
 .lightbox-caption {
   color: white;
-  font-size: 1.2rem; /* Letra maior para criança ler */
+  font-size: 1.2rem;
   text-align: center;
   font-family: sans-serif;
   background: rgba(0, 0, 0, 0.6);
   padding: 15px;
   width: 100%;
   position: absolute;
-  bottom: 0; /* Cola no rodapé */
+  bottom: 0;
   margin: 0;
 }
 
-/* BOTÃO FECHAR GIGANTE */
 .btn-close-lightbox {
   position: absolute;
   top: 20px;
   right: 20px;
-  
   width: 44px;
   height: 44px;
-  
-  /* Fundo quadrado semi-transparente */
   background: rgba(255, 255, 255, 0.2);
   border: 1px solid rgba(255, 255, 255, 0.4);
-  /* border-radius: 0;  <-- Se quiser quadrado PERFEITO, descomente essa linha */
-  border-radius: 6px; /* Cantos levemente arredondados (fica mais moderno) */
-  
+  border-radius: 6px;
   color: white;
   font-size: 28px;
   display: flex;
@@ -216,117 +190,42 @@ h1, h2 { font-family: var(--font-heading); font-weight: 400; }
 }
 
 .btn-close-lightbox:hover {
-  background: rgba(255, 255, 255, 0.4); /* Fica mais claro ao passar o mouse */
+  background: rgba(255, 255, 255, 0.4);
 }
 
-/* --- BOTÃO AMAZON (ESTILO NOVO AZUL) --- */
+/* --- BOTÕES DE COMPRA --- */
+
+/* Botão Amazon (MODERNO E COMPACTO) */
 .btn-amazon {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px; /* Espaço entre texto e logo */
+  gap: 8px;
   margin-top: 10px;
-  
-  /* Cor Azul Oficial Amazon (Links/Actions) */
-  background: #007185; 
-  color: white;
-  
-  padding: 10px 15px;
-  border-radius: 6px;
-  text-decoration: none;
-  font-weight: bold;
-  font-size: 0.95rem;
-  transition: all 0.2s ease;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-}
-
-.btn-amazon:hover {
-  background: #005f6b; /* Um pouco mais escuro no hover */
-  transform: translateY(-2px);
-  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
-}
-
-/* O ícone da Amazon */
-.btn-amazon img {
-  height: 18px;
-  filter: brightness(0) invert(1); /* Deixa a logo branca */
-}
-
-/* Botão pequeno (usado dentro do detalhe do livro) */
-.btn-amazon-small {
-  background: #007185;
-  color: white;
-  padding: 6px 12px;
-  border-radius: 4px;
-  text-decoration: none;
-  font-size: 0.85rem;
-  font-weight: bold;
-  transition: background 0.2s;
-}
-
-.btn-amazon-small:hover {
-  background: #005f6b;
-}
-
-/* --- GRADE MOBILE (2 POR LINHA) --- */
-@media (max-width: 768px) {
-  .mobile-grid-2 {
-    display: grid !important;
-    grid-template-columns: 1fr 1fr !important; /* Força 2 colunas */
-    gap: 15px !important;
-  }
-
-  /* Ajustes para o card ficar bonitinho pequeno */
-  .mobile-grid-2 .card-title {
-    font-size: 0.9rem; /* Título um pouco menor */
-    margin-top: 8px;
-  }
-  
-  .mobile-grid-2 .btn-amazon {
-    padding: 8px;
-    font-size: 0.8rem;
-  }
-  
-  /* Esconde o texto "Ver na Amazon" se ficar muito apertado, deixa só o ícone? 
-     Não, vamos deixar assim por enquanto que cabe. */
-}
-
-/* --- BOTÃO AMAZON (MODERNO E COMPACTO) --- */
-.btn-amazon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px; /* Espaço entre carrinho e logo */
-  margin-top: 10px;
-  
   background: #232F3E; /* Azul Escuro (quase preto) oficial da Amazon Header */
-  color: white; /* Cor do ícone do carrinho */
-  
-  padding: 8px 0; /* Altura confortável */
+  color: white;
+  padding: 8px 0;
   border-radius: 4px;
   text-decoration: none;
-  font-size: 1.1rem; /* Tamanho do carrinho */
+  font-size: 1.1rem;
   transition: all 0.2s ease;
   box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-  width: 100%; /* Ocupa a largura do card */
+  width: 100%;
 }
 
 .btn-amazon:hover {
-  background: #131A22; /* Mais escuro no hover */
+  background: #131A22;
   transform: translateY(-2px);
   box-shadow: 0 4px 8px rgba(0,0,0,0.2);
 }
 
-/* O ícone da Logo Amazon */
 .btn-amazon img {
-  height: 20px; /* Altura da logo escrita "Amazon" */
-  filter: brightness(0) invert(1); /* Deixa a logo Amazon branca */
-  margin-top: 4px; /* Pequeno ajuste ótico para alinhar com o carrinho */
+  height: 20px;
+  filter: brightness(0) invert(1);
+  margin-top: 4px;
 }
 
-/* Carrinho de compras (usando emoji ou unicode para não precisar importar lib de ícones) */
-/* Se quiser, pode trocar o emoji 🛒 por um SVG se preferir */
-
+/* Botão Amazon Pequeno (Usado nos detalhes) */
 .btn-amazon-small {
   background: #232F3E;
   color: white;
@@ -340,12 +239,38 @@ h1, h2 { font-family: var(--font-heading); font-weight: 400; }
   align-items: center;
   gap: 5px;
 }
+.btn-amazon-small:hover {
+  background: #131A22;
+}
+
+/* Botão para o PDF (Verde Asaas) */
+.btn-digital {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+  background: #27ae60; 
+  color: white;
+  padding: 10px 0;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+  width: 100%;
+}
+
+.btn-digital:hover {
+  background: #219150;
+  transform: translateY(-2px);
+}
 
 /* --- BOX DE DICAS PARA RESPONSÁVEIS --- */
 .tips-box {
   max-width: 800px;
   margin: 0 auto 40px auto;
-  background-color: #f8f9fa; /* Fundo cinza bem clarinho e elegante */
+  background-color: #f8f9fa;
   border: 1px solid #e9ecef;
   border-radius: 12px;
   padding: 24px;
@@ -361,52 +286,105 @@ h1, h2 { font-family: var(--font-heading); font-weight: 400; }
   display: flex;
   align-items: center;
   gap: 8px;
-  font-family: var(--font-heading); /* Usa a mesma fonte bonita dos títulos */
+  font-family: var(--font-heading);
 }
 
-.tips-icon {
-  font-size: 1.5rem;
+.tips-icon { font-size: 1.5rem; }
+.tips-text { margin-bottom: 16px; }
+.tips-list { margin: 0; padding-left: 20px; }
+.tips-list li { margin-bottom: 8px; }
+
+/* --- NOVOS ESTILOS PARA A LOJA --- */
+.grid-loja {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); 
+  gap: 25px;
 }
 
-.tips-text {
-  margin-bottom: 16px;
+.card-loja {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  justify-content: space-between;
 }
 
-.tips-list {
-  margin: 0;
-  padding-left: 20px;
-}
-
-.tips-list li {
-  margin-bottom: 8px;
-}
-
-/* --- REFINAMENTOS FINAIS MOBILE (USABILIDADE) --- */
+/* ========================================= */
+/* MÁGICA DO MOBILE (Telas menores que 768px) */
+/* ========================================= */
 @media (max-width: 768px) {
-  /* 1. Esconde o Gestão Restrita no celular */
+  .app-layout { grid-template-columns: 1fr; } 
+  
+  .sidebar { 
+    height: auto; 
+    padding: 15px 10px; 
+    border-bottom: 1px solid #eee;
+    text-align: center; /* Centraliza a logo */
+  }
+
+  .sidebar-header {
+    display: block; 
+  }
+
+  .brand { 
+    margin-bottom: 10px; 
+    font-size: 1.8rem; 
+  }
+
+  /* O MENU LADO A LADO DO RAFAEL */
+  .sidebar-nav {
+    display: block; 
+    margin-top: 10px;
+  }
+
+  .nav-links { 
+    display: flex; /* Coloca um do lado do outro */
+    justify-content: center; /* Centraliza na tela */
+    gap: 25px; /* Espaço para o dedo não esbarrar */
+    margin: 0;
+  }
+
+  .nav-item {
+    margin-bottom: 0; /* Tira margem inferior do mobile */
+    font-size: 1.1rem; /* Aumenta um pouquinho pra facilitar o clique */
+    font-weight: 500;
+  }
+
+  /* Esconde área de Gestão no Celular */
   .admin-link {
     display: none !important;
   }
 
-  /* 2. Transforma o botão Voltar em uma seta flutuante no canto superior direito */
+  .main-content { padding: 30px 15px; }
+  .page-title { font-size: 2rem; }
+
+  /* Ajustes da Loja e Botões no Mobile */
+  .grid-loja, .mobile-grid-2 {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 15px !important;
+  }
+
+  .btn-amazon, .btn-digital {
+    font-size: 0.75rem; 
+    padding: 10px 5px;
+  }
+
+  .card-title, .mobile-grid-2 .card-title {
+    font-size: 0.9rem; 
+    margin-top: 8px;
+  }
+
+  /* Seta Flutuante de Voltar no Mobile */
   .btn-back {
     position: absolute !important;
-    top: 22px !important; /* Alinha com a altura da logo do site */
-    right: 20px !important; /* Coloca no lugar que era do Gestão Restrita */
+    top: 22px !important; 
+    right: 20px !important; 
     margin: 0 !important;
     padding: 5px 10px !important;
-    font-size: 1.8rem !important; /* Seta um pouco maior pra ser fácil de clicar */
+    font-size: 1.8rem !important; 
     color: #2c3e50 !important;
     z-index: 100;
   }
   
-  /* 3. Esconde o texto "Voltar para..." */
-  .text-voltar {
-    display: none !important;
-  }
-  
-  /* 4. Remove o buraco que ficaria no topo do conteúdo */
-  .top-actions-container {
-    margin-bottom: 0 !important;
-  }
+  .text-voltar { display: none !important; }
+  .top-actions-container { margin-bottom: 0 !important; }
 }

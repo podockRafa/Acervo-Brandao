@@ -3,19 +3,27 @@ import '../App.css';
 
 export default function Layout({ children }) {
   const navigate = useNavigate();
+  
   return (
     <div className="app-layout">
       <aside className="sidebar">
-        <div className="brand" onClick={() => navigate('/')}>
-          Acervo <span>B&A</span>
+        
+        {/* Cabeçalho da Sidebar: Apenas a Logo centralizada */}
+        <div className="sidebar-header">
+          <div className="brand" onClick={() => navigate('/')}>
+            Acervo <span>B&A</span>
+          </div>
         </div>
-        <nav>
+
+        {/* O Menu visível o tempo todo (lado a lado no mobile) */}
+        <nav className="sidebar-nav">
           <ul className="nav-links">
             <li className="nav-item" onClick={() => navigate('/')}>Início</li>
-            <li className="nav-item" onClick={() => navigate('/colecoes')}>Coleções</li> 
+            <li className="nav-item" onClick={() => navigate('/colecoes')}>Coleções</li>
+            <li className="nav-item" onClick={() => navigate('/catalogo')}>Loja</li> 
           </ul>
+          <Link to="/login-admin" className="admin-link">Gestão (Restrita)</Link>
         </nav>
-        <Link to="/login-admin" className="admin-link">Gestão (Restrita)</Link>
       </aside>
 
       {/* Transformamos o main em flex para jogar o rodapé sempre para o fundo */}
@@ -31,14 +39,14 @@ export default function Layout({ children }) {
           textAlign: 'center', 
           marginTop: '60px', 
           paddingTop: '30px', 
-          paddingBottom: '20px', /* Diminuí um pouco o padding inferior para não ficar um buraco em branco enorme */
+          paddingBottom: '20px', 
           borderTop: '1px solid #eaeaea',
           fontSize: '0.9rem',
           color: '#888',
           width: '100%'
         }}>
           <p style={{ margin: 0 }}>
-            🚀 Desenvolvido por{' '}
+            Desenvolvido por{' '}
             <a 
               href="https://rafael-brandao.web.app/" 
               target="_blank" 
@@ -49,7 +57,7 @@ export default function Layout({ children }) {
                 textDecoration: 'none',
                 transition: 'color 0.2s'
               }}
-              onMouseEnter={(e) => e.target.style.color = '#c0392b'} // Fica vermelho elegante ao passar o mouse
+              onMouseEnter={(e) => e.target.style.color = '#c0392b'} 
               onMouseLeave={(e) => e.target.style.color = '#2c3e50'}
             >
               Rafael Brandão
